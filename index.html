@@ -6,13 +6,11 @@
   <title>Gunasree S — QA portfolio</title>
   <style>
     :root {
-      --ink: #1c1915;
-      --muted: #5c564c;
-      --line: #e4d9c8;
-      --paper: #f7f1e7;
-      --card: #fffaf3;
-      --copper: #9a4a24;
-      --copper-deep: #6e3014;
+      --ink: #f6efe6;
+      --muted: #cbbbaa;
+      --line: rgba(243, 215, 191, 0.22);
+      --copper: #e39a62;
+      --cyan: #8fd7ff;
     }
 
     * { box-sizing: border-box; }
@@ -20,18 +18,46 @@
     body {
       margin: 0;
       color: var(--ink);
-      background:
-        radial-gradient(900px 420px at 100% -10%, #f3d7c4 0%, transparent 60%),
-        var(--paper);
+      background: #07060b;
       font-family: "Avenir Next", "Segoe UI", sans-serif;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    a { color: var(--copper-deep); }
+    a { color: inherit; }
     img { max-width: 100%; display: block; }
 
+    #stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .grain,
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    .grain {
+      z-index: 1;
+      opacity: 0.18;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.18) 0.6px, transparent 0.6px);
+      background-size: 3px 3px;
+      mix-blend-mode: overlay;
+    }
+    .vignette {
+      z-index: 1;
+      background:
+        radial-gradient(900px 520px at 70% 30%, transparent 0%, rgba(7, 6, 11, 0.2) 55%, #07060b 100%);
+    }
+
     .wrap {
-      width: min(1080px, calc(100% - 40px));
+      position: relative;
+      z-index: 2;
+      width: min(1120px, calc(100% - 36px));
       margin: 0 auto;
     }
 
@@ -39,150 +65,147 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 22px 0 8px;
       gap: 16px;
+      padding: 22px 0 8px;
     }
-
     .mark {
-      font-family: Palatino, "Iowan Old Style", Georgia, serif;
-      letter-spacing: 0.04em;
+      font-family: Palatino, Georgia, serif;
+      letter-spacing: 0.08em;
       font-weight: 700;
     }
-
     nav { display: flex; flex-wrap: wrap; gap: 18px; }
     nav a {
-      color: var(--ink);
+      color: var(--muted);
       text-decoration: none;
       font-size: 0.92rem;
     }
-    nav a:hover { color: var(--copper); }
+    nav a:hover { color: var(--ink); }
 
     .hero {
+      min-height: calc(100vh - 70px);
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 36px;
-      padding: 48px 0 28px;
       align-items: end;
+      padding: 8vh 0 48px;
     }
-
     .eyebrow {
-      margin: 0 0 10px;
-      letter-spacing: 0.16em;
+      margin: 0 0 12px;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--copper);
       font-weight: 700;
     }
-
     h1, h2, h3 {
-      font-family: Palatino, "Iowan Old Style", Georgia, serif;
+      font-family: Palatino, Georgia, serif;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
     }
-
     h1 {
       margin: 0 0 14px;
-      font-size: clamp(2.4rem, 6vw, 4.2rem);
-      line-height: 0.95;
+      max-width: 11ch;
+      font-size: clamp(3.4rem, 9vw, 7.4rem);
+      line-height: 0.88;
+      text-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-
     .lede {
-      margin: 0;
-      max-width: 38rem;
-      font-size: 1.12rem;
+      margin: 0 0 18px;
+      max-width: 36rem;
       color: var(--muted);
+      font-size: 1.08rem;
     }
+    .hint { margin: 0; color: var(--cyan); font-size: 0.92rem; }
 
-    .facts {
-      border-top: 1px solid var(--line);
-      padding-top: 16px;
-    }
-    .facts p { margin: 0 0 10px; }
-    .facts strong {
-      display: block;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+    section { padding: 28px 0 12px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin: 0 0 8px; }
+    .section-note { margin: 0 0 18px; color: var(--muted); max-width: 40rem; }
 
-    section { padding: 28px 0 10px; }
-    h2 { font-size: 2rem; margin: 0 0 8px; }
-    .section-note { margin: 0 0 16px; color: var(--muted); }
-
-    .qa {
+    .grid, .projects {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 16px;
+      perspective: 1100px;
     }
+    .grid { grid-template-columns: 1fr 1fr; }
 
-    .qa article, .class-work article {
-      background: var(--card);
+    .card {
+      background: rgba(16, 13, 18, 0.72);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      backdrop-filter: blur(10px);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
     }
-
-    .qa article { padding: 18px 20px 16px; }
+    .card:hover { border-color: rgba(227, 154, 98, 0.7); }
     .tag {
       margin: 0 0 6px;
       color: var(--copper);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       font-weight: 700;
     }
-    article h3 { margin: 0 0 8px; font-size: 1.35rem; }
-    article p { margin: 0 0 14px; color: var(--muted); }
-
-    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.45rem; }
+    .card p { margin: 0 0 14px; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
     .links a {
       text-decoration: none;
       border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
       border-radius: 999px;
       padding: 7px 12px;
-      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.04);
     }
-    .links a:hover { border-color: var(--copper); color: var(--copper-deep); }
+    .links a:hover { border-color: var(--cyan); color: var(--cyan); }
 
-    .class-work { display: grid; gap: 18px; }
-    .class-work article {
+    .project {
       display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 22px;
+      grid-template-columns: 250px 1fr;
+      gap: 0;
       overflow: hidden;
+      padding: 0;
     }
-    .class-work img {
+    .project img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       min-height: 180px;
-      background: #efe4d4;
     }
-    .copy { padding: 20px 22px 20px 0; }
+    .copy { padding: 18px 18px 16px; }
 
     footer {
-      margin-top: 36px;
+      margin-top: 28px;
       border-top: 1px solid var(--line);
-      padding: 16px 0 28px;
+      padding: 16px 0 36px;
       color: var(--muted);
-      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
+    footer a { color: var(--cyan); }
 
     @media (max-width: 760px) {
-      .hero, .qa, .class-work article { grid-template-columns: 1fr; }
-      .copy { padding: 0 18px 18px; }
+      .grid, .project { grid-template-columns: 1fr; }
       header { align-items: flex-start; flex-direction: column; }
+      h1 { max-width: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
     }
   </style>
 </head>
 <body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
   <div class="wrap">
     <header>
-      <div class="mark">Gunasree S</div>
+      <div class="mark">GUNASREE S</div>
       <nav>
-        <a href="#qa">QA work</a>
+        <a href="#work">QA work</a>
         <a href="#projects">Projects</a>
         <a href="https://github.com/gunasree1308-bot">GitHub</a>
       </nav>
@@ -191,112 +214,95 @@
     <section class="hero">
       <div>
         <p class="eyebrow">Quality engineer</p>
-        <h1>Test cases, automation, and the checks behind a release.</h1>
-        <p class="lede">Manual functional suites, Selenium scripts, REST Assured API checks, SQL validation, a Jenkins pipeline, and a small test-case generator. B.C.A. Data Science at SRM Institute of Science and Technology.</p>
-      </div>
-      <div class="facts">
-        <p><strong>Role</strong> Quality engineer</p>
-        <p><strong>Tools</strong> Selenium, TestNG, REST Assured, Postman, Jenkins, SQL</p>
-        <p><strong>Contact</strong> <a href="mailto:gunasree1308@gmail.com">gunasree1308@gmail.com</a><br /><a href="https://www.linkedin.com/in/gunasree-s-27655b211/">LinkedIn</a></p>
+        <h1>Move the field. Open the work.</h1>
+        <p class="lede">A QA portfolio you can move. The ring follows the cursor. A click charges it. Under that are the test suites, Selenium scripts, API checks, SQL validation, Jenkins pipeline, and the apps I built.</p>
+        <p class="hint">Move the cursor across the dark field. Click empty space to spin it faster.</p>
       </div>
     </section>
 
-    <section id="qa">
+    <section id="work">
       <h2>QA work</h2>
-      <p class="section-note">Portfolio samples on public demo apps and data. Each card opens the repository.</p>
-      <div class="qa">
-        <article>
+      <p class="section-note">Six public repositories. Tilt a card with the cursor, then open the code.</p>
+      <div class="grid">
+        <article class="card stage">
           <p class="tag">Manual</p>
           <h3>UI functional test suite</h3>
           <p>Fifteen SauceDemo cases, a test plan, a CSV of the same cases, and one practice defect for broken product images.</p>
-          <div class="links">
-            <a href="https://github.com/gunasree1308-bot/ui-functional-test-suite">Open the repo</a>
-          </div>
+          <div class="links"><a href="https://github.com/gunasree1308-bot/ui-functional-test-suite">Open the repo</a></div>
         </article>
-        <article>
+        <article class="card stage">
           <p class="tag">Selenium · TestNG</p>
           <h3>Selenium automation scripts</h3>
           <p>Java scripts for login, a locked user, an empty password, adding an item, and finishing checkout.</p>
-          <div class="links">
-            <a href="https://github.com/gunasree1308-bot/selenium-automation-scripts">Open the repo</a>
-          </div>
+          <div class="links"><a href="https://github.com/gunasree1308-bot/selenium-automation-scripts">Open the repo</a></div>
         </article>
-        <article>
+        <article class="card stage">
           <p class="tag">REST Assured</p>
           <h3>API automation</h3>
           <p>Contract checks for posts, users, and comments against the public JSONPlaceholder API.</p>
-          <div class="links">
-            <a href="https://github.com/gunasree1308-bot/api-automation-restassured">Open the repo</a>
-          </div>
+          <div class="links"><a href="https://github.com/gunasree1308-bot/api-automation-restassured">Open the repo</a></div>
         </article>
-        <article>
+        <article class="card stage">
           <p class="tag">SQL</p>
           <h3>Backend SQL validation</h3>
           <p>Checks that catch orphan orders, totals that do not match line items, duplicate emails, and missing products.</p>
-          <div class="links">
-            <a href="https://github.com/gunasree1308-bot/backend-sql-validation">Open the repo</a>
-          </div>
+          <div class="links"><a href="https://github.com/gunasree1308-bot/backend-sql-validation">Open the repo</a></div>
         </article>
-        <article>
+        <article class="card stage">
           <p class="tag">Jenkins</p>
           <h3>CI/CD pipeline</h3>
           <p>A Jenkinsfile that checks out, builds, runs tests, and publishes the JUnit report.</p>
-          <div class="links">
-            <a href="https://github.com/gunasree1308-bot/ci-cd-jenkins-pipeline">Open the repo</a>
-          </div>
+          <div class="links"><a href="https://github.com/gunasree1308-bot/ci-cd-jenkins-pipeline">Open the repo</a></div>
         </article>
-        <article>
+        <article class="card stage">
           <p class="tag">Test design</p>
           <h3>AI test automation</h3>
-          <p>An offline generator that turns a user story into positive, negative, and boundary cases, plus a prompt for a chat model.</p>
-          <div class="links">
-            <a href="https://github.com/gunasree1308-bot/ai-test-automation">Open the repo</a>
-          </div>
+          <p>An offline generator that turns a user story into positive, negative, and boundary cases.</p>
+          <div class="links"><a href="https://github.com/gunasree1308-bot/ai-test-automation">Open the repo</a></div>
         </article>
       </div>
     </section>
 
     <section id="projects">
       <h2>Projects I built</h2>
-      <p class="section-note">Self-built while I was working. I use these to show what I would test, and where a bad row or a broken search would show up.</p>
-      <div class="class-work">
-        <article>
+      <p class="section-note">Self-built while I was working. Open one and try the search, the issue action, or the order check.</p>
+      <div class="projects">
+        <article class="card project">
           <img src="images/chempath.png" alt="ChemPath home screen listing chemistry units" />
           <div class="copy">
-            <p class="tag">Self-built · HTML · CSS · JavaScript</p>
+            <p class="tag">Self-built</p>
             <h3>ChemPath</h3>
-            <p>A chemistry study app I built. Units open into topics and short notes, and search matches titles and key points. QA focus: empty search, a short word such as pH, and each unit opening the right notes.</p>
-            <div class="links">
-              <a href="apps/chempath/index.html">Open the app</a>
-            </div>
+            <p>A chemistry study app. Units open into notes, and search matches titles and key points.</p>
+            <div class="links"><a href="apps/chempath/index.html">Open the app</a></div>
           </div>
         </article>
-        <article>
+        <article class="card project">
           <img src="images/libratrack.png" alt="LibraTrack home screen with library book cards" />
           <div class="copy">
-            <p class="tag">Self-built · HTML · CSS · JavaScript</p>
+            <p class="tag">Self-built</p>
             <h3>LibraTrack</h3>
-            <p>A library catalogue I built. Cards show the author, shelf code, and free copies, with search and an issue action. QA focus: no matching search, issue when copies are left, and issue when none are left.</p>
-            <div class="links">
-              <a href="apps/libratrack/index.html">Open the app</a>
-            </div>
+            <p>A library catalogue. Cards show the author, shelf code, and free copies, with search and an issue action.</p>
+            <div class="links"><a href="apps/libratrack/index.html">Open the app</a></div>
           </div>
         </article>
-        <article>
-          <img src="images/ordercheck.png" alt="OrderCheck table with three orders marked for review" />
+        <article class="card project">
+          <img src="images/ordercheck.png" alt="OrderCheck table marking rows that need a look" />
           <div class="copy">
-            <p class="tag">Self-built · HTML · JavaScript</p>
+            <p class="tag">Self-built</p>
             <h3>OrderCheck</h3>
-            <p>A checker I built for order rows before a release. It flags a missing customer and a total that does not match the line items. QA focus: the review filter, search by order id, and a row that should stay unmarked.</p>
-            <div class="links">
-              <a href="apps/ordercheck/index.html">Open the app</a>
-            </div>
+            <p>Flags a missing customer and a total that does not match the line items.</p>
+            <div class="links"><a href="apps/ordercheck/index.html">Open the app</a></div>
           </div>
         </article>
       </div>
     </section>
 
-    <footer>Gunasree S · Quality engineer · B.C.A. Data Science, SRM Institute of Science and Technology</footer>
+    <footer>
+      <span>Gunasree S · Quality engineer · SRM Institute of Science and Technology</span>
+      <span><a href="mailto:gunasree1308@gmail.com">gunasree1308@gmail.com</a> · <a href="https://www.linkedin.com/in/gunasree-s-27655b211/">LinkedIn</a></span>
+    </footer>
   </div>
+
+  <script src="scene.js"></script>
 </body>
 </html>
