@@ -6,299 +6,314 @@
   <title>Gunasree S — Quality Engineer</title>
   <style>
     :root {
-      --ink: #f7f1e8;
-      --muted: #c9b7a4;
-      --line: rgba(243, 215, 191, 0.2);
-      --copper: #e39a62;
-      --cyan: #9ad7ff;
+      --ink: #f4ecdf;
+      --muted: #b7aa9a;
+      --line: rgba(244, 236, 223, 0.16);
+      --copper: #e7a15a;
+      --pass: #c6f08a;
+      --paper: #12110e;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       color: var(--ink);
-      background: #09080c;
+      background:
+        radial-gradient(800px 420px at 0% 0%, rgba(231, 161, 90, 0.16), transparent 55%),
+        var(--paper);
       font-family: "Avenir Next", "Segoe UI", sans-serif;
-      line-height: 1.5;
-      overflow-x: hidden;
+      line-height: 1.45;
     }
     a { color: inherit; }
-    img { max-width: 100%; display: block; }
-
-    #stage {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
+    button, a { font: inherit; }
 
     .wrap {
-      position: relative;
-      z-index: 2;
-      width: min(1080px, 100%);
+      width: min(1120px, calc(100% - 32px));
       margin: 0 auto;
-      padding-left: 20px;
-      padding-right: 20px;
     }
 
     header {
       display: flex;
-      justify-content: flex-end;
-      gap: 18px;
-      padding: 22px 0;
-    }
-    nav { display: flex; flex-wrap: wrap; gap: 18px; }
-    nav a { color: var(--muted); text-decoration: none; }
-    nav a:hover { color: var(--ink); }
-
-    .hero { padding: 2vh 0 8px; }
-
-    .role {
-      margin: 0 0 10px;
-      color: var(--copper);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    #name {
-      margin: 0;
-      max-width: 100%;
-      font-family: Palatino, Georgia, serif;
-      font-weight: 600;
-      font-size: clamp(3.4rem, 12vw, 8.6rem);
-      line-height: 0.9;
-      letter-spacing: -0.045em;
-    }
-    #name em {
-      font-style: normal;
-      color: #1a120c;
-      background: var(--copper);
-      padding: 0 0.08em 0.02em;
-    }
-
-    .tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 22px 0 16px;
-      padding: 0;
-      list-style: none;
-    }
-    .tools li {
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 12px;
-      color: var(--ink);
-      background: rgba(227, 154, 98, 0.08);
-    }
-
-    .pitch {
-      margin: 0;
-      max-width: 38rem;
-      color: var(--muted);
-      font-size: 1.12rem;
-    }
-    .contact { margin: 16px 0 0; }
-    .contact a { color: var(--cyan); }
-
-    section { padding: 18px 0 8px; }
-    h2 {
-      margin: 0 0 8px;
-      max-width: 16ch;
-      font-family: Palatino, Georgia, serif;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 0.95;
-    }
-    .section-note { margin: 0 0 8px; max-width: 40rem; color: var(--muted); }
-
-    .work {
-      margin: 18px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-    .work li {
-      display: grid;
-      grid-template-columns: 72px 1fr auto;
+      justify-content: space-between;
       gap: 16px;
       align-items: center;
       padding: 18px 0;
-      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.92rem;
     }
-    .work li:last-child { border-bottom: 1px solid var(--line); }
-    .num {
-      font-family: Palatino, Georgia, serif;
-      font-size: 1.4rem;
-      color: var(--copper);
-    }
-    .work h3 { margin: 0 0 4px; font-size: 1.25rem; }
-    .work p { margin: 0; color: var(--muted); }
-    .work a {
-      text-decoration: none;
-      border-bottom: 1px solid var(--copper);
-      color: var(--copper);
-      white-space: nowrap;
-    }
-    .work a:hover { color: var(--ink); border-color: var(--ink); }
+    header a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+    header a:hover { border-bottom-color: var(--copper); }
+    .links { display: flex; gap: 16px; flex-wrap: wrap; }
 
-    .built { display: grid; gap: 14px; margin-top: 16px; }
-    .built article {
+    .stage {
       display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 16px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 36px;
+      align-items: end;
+      padding-bottom: 28px;
+    }
+
+    .role {
+      margin: 0 0 8px;
+      color: var(--copper);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0;
+      font-family: Palatino, Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(3.6rem, 8vw, 7.2rem);
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+    }
+    h1 em {
+      font-style: normal;
+      color: #1b140d;
+      background: var(--copper);
+      padding: 0 0.08em;
+    }
+    .where { margin: 14px 0 0; color: var(--muted); }
+    .where strong { color: var(--ink); font-weight: 600; }
+    .pitch { margin: 14px 0 0; max-width: 36rem; font-size: 1.08rem; }
+
+    .suite {
+      background: #0c0c0a;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+    .suite header, .bar {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
     }
-    .built img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      border-radius: 14px;
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pass);
+      box-shadow: 0 0 10px var(--pass);
+      display: inline-block;
+      margin-right: 8px;
     }
-    .built h3 { margin: 0 0 6px; font-family: Palatino, Georgia, serif; }
-    .built p { margin: 0 0 8px; color: var(--muted); }
-    .built a { color: var(--cyan); }
+    #rerun {
+      border: 0;
+      background: transparent;
+      color: var(--copper);
+      cursor: pointer;
+      padding: 0;
+    }
+    #rerun:hover { color: var(--ink); }
+    #log { list-style: none; margin: 0; padding: 6px; }
+    #log a {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      text-decoration: none;
+      padding: 9px 8px;
+      border-radius: 10px;
+      color: var(--muted);
+    }
+    #log a:hover, #log a:focus-visible {
+      background: rgba(231, 161, 90, 0.1);
+      color: var(--ink);
+      outline: none;
+    }
+    .id { font-family: ui-monospace, Menlo, monospace; color: var(--copper); }
+    .state {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+    #log a[data-state="wait"] .state { color: #6d675f; }
+    #log a[data-state="run"] .state { color: var(--copper); }
+    #log a[data-state="pass"] .state { color: var(--pass); }
+    .scan {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--copper), transparent);
+      transform-origin: left;
+      animation: scan 2.8s ease-in-out infinite;
+    }
+    @keyframes scan { 50% { transform: scaleX(0.15); } }
+
+    .focus {
+      margin: 18px 0 0;
+      color: var(--muted);
+      min-height: 1.4em;
+    }
+    .focus b { color: var(--ink); }
+
+    section { padding: 10px 0 28px; }
+    h2 {
+      margin: 0 0 12px;
+      font-family: Palatino, Georgia, serif;
+      font-size: 2rem;
+    }
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .apps a {
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.2);
+    }
+    .apps a:hover { border-color: var(--copper); }
+    .apps img { width: 100%; height: 120px; object-fit: cover; }
+    .apps div { padding: 12px; }
+    .apps h3 { margin: 0 0 4px; }
+    .apps p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
     footer {
-      margin-top: 28px;
-      padding: 16px 0 32px;
-      color: var(--muted);
       border-top: 1px solid var(--line);
+      padding: 14px 0 28px;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
 
-    @media (max-width: 700px) {
-      .work li, .built article { grid-template-columns: 1fr; }
-      .num { display: none; }
-      header { justify-content: flex-start; }
-      #name { font-size: 2.65rem; }
-      h2 { font-size: 1.85rem; }
-      .tools li { font-size: 0.92rem; }
+    @media (max-width: 800px) {
+      .stage, .apps { grid-template-columns: 1fr; }
+      h1 { font-size: 3.3rem; }
+      header { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+      .scan { animation: none; }
     }
   </style>
 </head>
 <body>
-  <canvas id="stage" aria-hidden="true"></canvas>
   <div class="wrap">
     <header>
-      <nav>
-        <a href="#work">QA work</a>
-        <a href="#built">Apps</a>
+      <div>Bengaluru · Quality Engineer · 3 years</div>
+      <div class="links">
+        <a href="mailto:gunasree1308@gmail.com">Email</a>
+        <a href="tel:+917305147321">+91 73051 47321</a>
+        <a href="https://www.linkedin.com/in/gunasree-s-27655b211/">LinkedIn</a>
         <a href="https://github.com/gunasree1308-bot">GitHub</a>
-      </nav>
+      </div>
     </header>
 
-    <section class="hero">
-      <p class="role">Quality engineer</p>
-      <h1 id="name">Gunasree <em>S</em></h1>
-      <ul class="tools">
-        <li>Selenium</li>
-        <li>TestNG</li>
-        <li>REST Assured</li>
-        <li>Postman</li>
-        <li>SQL</li>
-        <li>Jenkins</li>
-        <li>Jira</li>
-      </ul>
-      <p class="pitch">I test web apps before they ship. I write the cases, automate the paths that break most often, and check the database rows behind the screen. The links below open that work.</p>
-      <p class="contact"><a href="mailto:gunasree1308@gmail.com">gunasree1308@gmail.com</a> · <a href="https://www.linkedin.com/in/gunasree-s-27655b211/">LinkedIn</a></p>
-    </section>
+    <div class="stage">
+      <div>
+        <p class="role">Quality engineer · ValueLeaf Services</p>
+        <h1 id="name">Gunasree <em>S</em></h1>
+        <p class="where">Manual and automated testing for web and mobile. <strong>Selenium, TestNG, REST Assured, Postman, SQL, Jenkins, Jira.</strong></p>
+        <p class="pitch">I write the cases, automate the paths that break, check the rows in the database, and put those tests on the pipeline. The panel is that work, running.</p>
+        <p class="focus" id="focus">Move across a line. It tells you what that check proves.</p>
+      </div>
 
-    <section id="work">
-      <h2>QA work a recruiter can open</h2>
-      <p class="section-note">Six repositories. Each one shows a different part of the job: cases, UI automation, APIs, data, the pipeline, and how a story becomes tests.</p>
-      <ol class="work">
-        <li>
-          <span class="num">01</span>
-          <div>
-            <h3>Functional test cases</h3>
-            <p>Fifteen SauceDemo cases with steps, data, and expected results, plus a test plan and one written defect.</p>
-          </div>
-          <a href="https://github.com/gunasree1308-bot/ui-functional-test-suite">Open the suite</a>
-        </li>
-        <li>
-          <span class="num">02</span>
-          <div>
-            <h3>Selenium and TestNG</h3>
-            <p>Scripts for a valid login, a locked user, an empty password, adding an item, and finishing checkout.</p>
-          </div>
-          <a href="https://github.com/gunasree1308-bot/selenium-automation-scripts">Open the scripts</a>
-        </li>
-        <li>
-          <span class="num">03</span>
-          <div>
-            <h3>API checks with REST Assured</h3>
-            <p>Status and body checks for posts, users, and comments, including a missing record.</p>
-          </div>
-          <a href="https://github.com/gunasree1308-bot/api-automation-restassured">Open the API tests</a>
-        </li>
-        <li>
-          <span class="num">04</span>
-          <div>
-            <h3>SQL validation</h3>
-            <p>Queries that catch a missing customer, a total that does not match the lines, a duplicate email, and a bad quantity.</p>
-          </div>
-          <a href="https://github.com/gunasree1308-bot/backend-sql-validation">Open the SQL checks</a>
-        </li>
-        <li>
-          <span class="num">05</span>
-          <div>
-            <h3>Jenkins pipeline</h3>
-            <p>A pipeline that checks out the code, builds it, runs the tests, and publishes the report.</p>
-          </div>
-          <a href="https://github.com/gunasree1308-bot/ci-cd-jenkins-pipeline">Open the pipeline</a>
-        </li>
-        <li>
-          <span class="num">06</span>
-          <div>
-            <h3>Cases from a user story</h3>
-            <p>A short story becomes positive, negative, and boundary cases a reviewer can read.</p>
-          </div>
-          <a href="https://github.com/gunasree1308-bot/ai-test-automation">Open the generator</a>
-        </li>
-      </ol>
-    </section>
+      <section class="suite" aria-label="Live test suite">
+        <div class="bar">
+          <span><span class="dot"></span>gunasree.suite</span>
+          <button id="rerun" type="button">Run again</button>
+        </div>
+        <div class="scan" aria-hidden="true"></div>
+        <ol id="log"></ol>
+      </section>
+    </div>
 
-    <section id="built">
-      <h2>Apps I built and tested</h2>
-      <p class="section-note">Three apps I made while working. Open one and try search, issue, or a bad order total.</p>
-      <div class="built">
-        <article>
+    <section>
+      <h2>Apps I test by opening them</h2>
+      <div class="apps">
+        <a href="apps/chempath/index.html">
           <img src="images/chempath.png" alt="ChemPath home screen" />
           <div>
             <h3>ChemPath</h3>
-            <p>Search and unit pages. I would test an empty search, a short word like pH, and the notes that open.</p>
-            <a href="apps/chempath/index.html">Open ChemPath</a>
+            <p>Search, including a short word like pH, and the notes each unit opens.</p>
           </div>
-        </article>
-        <article>
+        </a>
+        <a href="apps/libratrack/index.html">
           <img src="images/libratrack.png" alt="LibraTrack catalogue" />
           <div>
             <h3>LibraTrack</h3>
-            <p>A catalogue with search and issue. I would test no match, issuing a copy, and issuing when none are left.</p>
-            <a href="apps/libratrack/index.html">Open LibraTrack</a>
+            <p>No matching search, issue a copy, and issue when none are left.</p>
           </div>
-        </article>
-        <article>
-          <img src="images/ordercheck.png" alt="OrderCheck review table" />
+        </a>
+        <a href="apps/ordercheck/index.html">
+          <img src="images/ordercheck.png" alt="OrderCheck table" />
           <div>
             <h3>OrderCheck</h3>
-            <p>Marks a missing customer and a total that does not match the line items.</p>
-            <a href="apps/ordercheck/index.html">Open OrderCheck</a>
+            <p>A missing customer, or a total that does not match the lines.</p>
           </div>
-        </article>
+        </a>
       </div>
     </section>
 
-    <footer>Gunasree S · Quality engineer · B.C.A. Data Science, SRM Institute of Science and Technology</footer>
+    <footer>Gunasree S · B.C.A. Data Science, SRM Institute of Science and Technology · Diploma in Electronics, Murugappa Polytechnic</footer>
   </div>
-  <script src="scene.js"></script>
+
+  <script>
+    const checks = [
+      ["01", "Functional cases", "Fifteen SauceDemo cases, a test plan, and one written defect.", "https://github.com/gunasree1308-bot/ui-functional-test-suite"],
+      ["02", "Selenium + TestNG", "Login, a locked user, an empty password, the cart, and checkout.", "https://github.com/gunasree1308-bot/selenium-automation-scripts"],
+      ["03", "REST Assured", "Posts, users, and comments, including a record that is not there.", "https://github.com/gunasree1308-bot/api-automation-restassured"],
+      ["04", "SQL validation", "Missing customer, a bad total, a duplicate email, a bad quantity.", "https://github.com/gunasree1308-bot/backend-sql-validation"],
+      ["05", "Jenkins pipeline", "Checkout, build, test, and publish the report.", "https://github.com/gunasree1308-bot/ci-cd-jenkins-pipeline"],
+      ["06", "Story to cases", "A user story becomes positive, negative, and boundary cases.", "https://github.com/gunasree1308-bot/ai-test-automation"]
+    ];
+
+    const log = document.querySelector("#log");
+    const focus = document.querySelector("#focus");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = 0;
+
+    function paint(state) {
+      log.innerHTML = checks.map(([id, name, detail, href]) => `
+        <li>
+          <a data-state="${state}" href="${href}" data-detail="${detail}">
+            <span class="id">${id}</span>
+            <span>${name}</span>
+            <span class="state">${state === "pass" ? "PASS" : state === "run" ? "RUN" : "···"}</span>
+          </a>
+        </li>
+      `).join("");
+      log.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("pointerenter", () => {
+          focus.innerHTML = "<b>" + link.children[1].textContent + ".</b> " + link.dataset.detail;
+        });
+      });
+    }
+
+    function run() {
+      clearTimeout(timer);
+      if (reduce) {
+        paint("pass");
+        return;
+      }
+      let index = 0;
+      const tick = () => {
+        const rows = [...log.querySelectorAll("a")];
+        rows.forEach((row, i) => {
+          const state = i < index ? "pass" : i === index ? "run" : "wait";
+          row.dataset.state = state;
+          row.querySelector(".state").textContent = state === "pass" ? "PASS" : state === "run" ? "RUN" : "···";
+        });
+        if (index < checks.length) {
+          index += 1;
+          timer = setTimeout(tick, 380);
+        }
+      };
+      paint("wait");
+      tick();
+    }
+
+    document.querySelector("#rerun").addEventListener("click", run);
+    run();
+  </script>
 </body>
 </html>
