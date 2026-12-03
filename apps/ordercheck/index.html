@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrderCheck</title>
+  <style>
+    :root {
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --line: #e4d9c8;
+      --paper: #f7f1e7;
+      --card: #fffaf3;
+      --copper: #9a4a24;
+      --ok: #1f6b45;
+      --bad: #9a4a24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    header, main { width: min(980px, calc(100% - 32px)); margin: 0 auto; }
+    header { padding: 28px 0 8px; }
+    .eyebrow {
+      margin: 0 0 6px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--copper);
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: Palatino, Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+    }
+    .lede { margin: 0; max-width: 40rem; color: var(--muted); }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 22px 0 14px;
+    }
+    button, input {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+    button { cursor: pointer; }
+    button[aria-pressed="true"] {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    input { min-width: 220px; border-radius: 12px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    th { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+    .ok { color: var(--ok); font-weight: 700; }
+    .bad { color: var(--bad); font-weight: 700; }
+    .empty { color: var(--muted); padding: 8px 0 24px; }
+    footer { width: min(980px, calc(100% - 32px)); margin: 18px auto 32px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Self-built QA tool</p>
+    <h1>OrderCheck</h1>
+    <p class="lede">A small checker for order rows before a release. A row needs a look when the customer is missing or the order total does not match the line items.</p>
+  </header>
+  <main>
+    <div class="bar">
+      <button type="button" id="all" aria-pressed="true">All rows</button>
+      <button type="button" id="review" aria-pressed="false">Needs a look</button>
+      <input id="q" type="search" placeholder="Search order or customer" />
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>Total</th>
+          <th>Lines</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No row matches that filter.</p>
+  </main>
+  <footer>Built to practice the same checks as the SQL validation repo: missing customers and totals that do not add up.</footer>
+  <script>
+    const orders = [
+      { id: "100", customer: "Anita Rao", total: 1500, lines: 1500 },
+      { id: "201", customer: "Vikram Nair", total: 999, lines: 500 },
+      { id: "200", customer: "Missing customer", total: 1000, lines: 0, missing: true },
+      { id: "310", customer: "Meera Iyer", total: 800, lines: 800 },
+      { id: "318", customer: "Farah Shah", total: 2400, lines: 1800 }
+    ];
+
+    const body = document.getElementById("rows");
+    const empty = document.getElementById("empty");
+    const query = document.getElementById("q");
+    let onlyReview = false;
+
+    function needsLook(order) {
+      return order.missing || order.total !== order.lines;
+    }
+
+    function money(amount) {
+      return "₹" + amount.toLocaleString("en-IN");
+    }
+
+    function draw() {
+      const needle = query.value.trim().toLowerCase();
+      const shown = orders.filter((order) => {
+        if (onlyReview && !needsLook(order)) return false;
+        if (!needle) return true;
+        return order.id.includes(needle) || order.customer.toLowerCase().includes(needle);
+      });
+      body.innerHTML = shown.map((order) => {
+        const bad = needsLook(order);
+        const reason = order.missing
+          ? "Customer is missing"
+          : bad
+            ? "Total does not match the lines"
+            : "Ready";
+        return `<tr>
+          <td>${order.id}</td>
+          <td>${order.customer}</td>
+          <td>${money(order.total)}</td>
+          <td>${money(order.lines)}</td>
+          <td class="${bad ? "bad" : "ok"}">${reason}</td>
+        </tr>`;
+      }).join("");
+      empty.hidden = shown.length > 0;
+    }
+
+    document.getElementById("all").onclick = () => {
+      onlyReview = false;
+      document.getElementById("all").setAttribute("aria-pressed", "true");
+      document.getElementById("review").setAttribute("aria-pressed", "false");
+      draw();
+    };
+    document.getElementById("review").onclick = () => {
+      onlyReview = true;
+      document.getElementById("review").setAttribute("aria-pressed", "true");
+      document.getElementById("all").setAttribute("aria-pressed", "false");
+      draw();
+    };
+    query.oninput = draw;
+    draw();
+  </script>
+</body>
+</html>
