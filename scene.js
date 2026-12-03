@@ -38,13 +38,18 @@ function rotate(x, y, z, yaw, pitch) {
   return [x1, y1, z2];
 }
 
+function anchor() {
+  const name = document.querySelector("#name");
+  if (!name) return { x: width * 0.34, y: height * 0.36 };
+  const rect = name.getBoundingClientRect();
+  return { x: rect.left + rect.width * 0.62, y: rect.top + rect.height * 0.42 };
+}
+
 function project(x, y, z) {
   const depth = 5.4 + z;
-  const scale = Math.min(width, height) * 0.3 / depth;
-  return [
-    width * 0.66 + x * scale,
-    height * 0.48 + y * scale
-  ];
+  const scale = Math.min(width, height) * 0.22 / depth;
+  const spot = anchor();
+  return [spot.x + x * scale, spot.y + y * scale];
 }
 
 function strokeRing(yaw, pitch, tilt, radius, color, widthPx) {
@@ -74,7 +79,8 @@ function frame(time) {
   const yaw = t * (0.35 + charge * 1.4) + pointerX * 0.9 + scrollMix * 1.2;
   const pitch = Math.sin(t * 0.45) * 0.25 + pointerY * 0.5;
 
-  const glow = ctx.createRadialGradient(width * 0.72, height * 0.46, 10, width * 0.72, height * 0.46, Math.min(width, height) * 0.42);
+  const spot = anchor();
+  const glow = ctx.createRadialGradient(spot.x, spot.y, 10, spot.x, spot.y, Math.min(width, height) * 0.48);
   glow.addColorStop(0, `rgba(255, 122, 60, ${0.16 + charge * 0.2})`);
   glow.addColorStop(0.45, "rgba(40, 120, 255, 0.08)");
   glow.addColorStop(1, "rgba(0, 0, 0, 0)");
@@ -135,19 +141,6 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 
 window.addEventListener("resize", resize);
-
-document.querySelectorAll(".card").forEach((card) => {
-  card.addEventListener("pointermove", (event) => {
-    if (reduce) return;
-    const rect = card.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
-  });
-  card.addEventListener("pointerleave", () => {
-    card.style.transform = "";
-  });
-});
 
 resize();
 requestAnimationFrame(frame);
